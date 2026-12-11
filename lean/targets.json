@@ -24,6 +24,30 @@
           "value": "这个猜想问有符号拉普拉斯矩阵在整数环上的完整史密斯标准形是否由底层边着色图决定。关联码含全一码字时，它也要求比较第八节所述的两个签名轨道。"
         }
       },
+      "review": {
+        "boundary_cases": "The source excludes empty graphs and zero colors and admits disconnected graphs. With one color, the bicolor and square-sign conditions are vacuous and the graph is a union of edges. The full Smith diagonal then includes zeros, as in the first row of Section Five.",
+        "correspondence": {
+          "conclusion": "The two integer signed Laplacians have the same complete Smith diagonal with multiplicities. The frozen target asserts that integer row and column matrices with unit determinant transform the first Laplacian into the second.",
+          "correspondence": "Numbering vertices and colors realizes the graph as commuting fixed-point-free involutions whose values at each vertex are distinct across colors. Sign labels agree at the ends of each edge and their products on squares are negative one. The diagonal and off-diagonal entries and the unimodular equivalence agree with the source.",
+          "definitions": "Definition One supplies edge signs on a simple undirected graph. Definition Three supplies the colored matchings, bicolor squares, totally odd sign condition and height. Section Two defines the signed adjacency and Laplacian, and Section Five gives the full Smith factor convention.",
+          "hypotheses": "The graph is finite, nonempty and bipartite, with a positive number of colors and one edge of each color incident to every vertex. Every bicolor subgraph is a union of disjoint squares. Each compared signing is independently totally odd on the same graph.",
+          "reviewer": "site-review-cWBKKAm_YI6B46gAOHH-AnsNHPQerK34v6VRMEVcdAY",
+          "scope": "Conjecture One ranges over all Adinkras of Definition Three, including disconnected graphs and signings in separate orbits. Section Nine separately poses the rank and polynomial Smith form questions.",
+          "source_statement": "Section Eight, Conjecture One of the first arXiv version, on printed page thirty, asks whether the invariant factors of an Adinkra are independent of the signature. The preceding paragraph identifies the matrix as the signed Laplacian and fixes the underlying graph."
+        },
+        "dependencies": "The equivalence of the two conclusions uses existence and uniqueness of the nonnegative Smith diagonal over the integers, with full dimension, and the criterion that an integer square matrix is unimodular exactly when its determinant is an integer unit. The Lean definition imports Mathlib.",
+        "domains": "The cardinalities are positive natural numbers. The types of vertices and colors are finite index sets. Heights, edge signs and all matrix entries are integers. Both Laplacians and both change matrices use the same vertex set for rows and columns.",
+        "evidence": {
+          "audit_sha256": "b2bc660fbc1f3f946961e8ccfcd6092da29cd8a909fbcd1d6f352f66de75b676",
+          "owner_pull_request": 1,
+          "proposal_sha256": "20701207c408775c96c296229a9df75661434a9b6ac14ea3453b0cb9f453d65b"
+        },
+        "nonvacuity": "A single edge of one color with vertex heights zero and one admits both edge signs. In the connected setting Theorem Forty-Eight describes graphs with two orbits of totally odd signatures, so the universal comparison also reaches genuinely different orbits.",
+        "preparer": "site-publication-0af21280eb4393af9ef6ddf2a9ba48a256652aa0",
+        "reviewer": "site-review-cWBKKAm_YI6B46gAOHH-AnsNHPQerK34v6VRMEVcdAY",
+        "source_sha256": "e72f1278cf7d71cdf8c73dd5a58b74f96cdaf585b6f3983d2064db3f7d7b5d64",
+        "target_digest": "6946ab4918766ac4e7dc63fa9b6b9ce00bb3f6ff88f55130785fa4bbd5d20659"
+      },
       "source": {
         "authors": [
           "Kevin Iga",
@@ -37,7 +61,7 @@
         "revision": "0af21280eb4393af9ef6ddf2a9ba48a256652aa0",
         "sha256": "e72f1278cf7d71cdf8c73dd5a58b74f96cdaf585b6f3983d2064db3f7d7b5d64"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6946ab4918766ac4e7dc63fa9b6b9ce00bb3f6ff88f55130785fa4bbd5d20659"
     }
   }
