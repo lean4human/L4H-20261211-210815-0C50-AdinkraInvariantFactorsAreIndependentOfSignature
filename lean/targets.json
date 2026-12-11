@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-210815-0C50-AdinkraInvariantFactorsAreIndependentOfSignature",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a finite Adinkra's underlying edge-colored graph $G=(V,E)$. For any two totally odd signatures $\\mu,\\nu$ on $G$, do the signed Laplacians $L_\\mu$ and $L_\\nu$ have the same invariant factors over $\\mathbb Z$, with multiplicity?\n\nEquivalently, in a common vertex order, are there square integer matrices $U,W$ indexed by $V$ with $\\det U,\\det W\\in\\{-1,1\\}$ and $U L_\\mu W=L_\\nu$?",
+          "title": "Signature independence of Adinkra invariant factors",
+          "value": "The conjecture asks whether the full integer Smith normal form of the signed Laplacian is determined by the underlying edge-colored graph. It includes comparison between the two signing orbits described in Section Eight when the associated code contains the all-one word."
+        },
+        "zh": {
+          "statement": "固定一个有限 Adinkra 的底层边着色图 $G=(V,E)$。对 $G$ 上任意两个全奇签名 $\\mu,\\nu$，它们的有符号拉普拉斯矩阵 $L_\\mu$ 与 $L_\\nu$ 在 $\\mathbb Z$ 上的不变因子是否完全相同，包括重数？\n\n等价地，采用同一顶点顺序，是否存在两个以 $V$ 为指标的整数方阵 $U,W$，满足 $\\det U,\\det W\\in\\{-1,1\\}$ 且 $U L_\\mu W=L_\\nu$？",
+          "title": "Adinkra 不变因子的签名独立性",
+          "value": "这个猜想问有符号拉普拉斯矩阵在整数环上的完整史密斯标准形是否由底层边着色图决定。关联码含全一码字时，它也要求比较第八节所述的两个签名轨道。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kevin Iga",
+          "Caroline Klivans",
+          "Jordan Kostiuk",
+          "Chi Ho Yuen"
+        ],
+        "locator": "Section Eight, Independence of Signatures, Conjecture One, printed page thirty",
+        "path": "README.md",
+        "prior_credit": "Kevin Iga, Caroline Klivans, Jordan Kostiuk, and Chi Ho Yuen posed the conjecture in their paper Eigenvalues and Critical Groups of Adinkras. Corollaries Forty-Four and Forty-Seven of the same paper establish invariance under vertex switching and color-preserving automorphisms.",
+        "revision": "0af21280eb4393af9ef6ddf2a9ba48a256652aa0",
+        "sha256": "e72f1278cf7d71cdf8c73dd5a58b74f96cdaf585b6f3983d2064db3f7d7b5d64"
+      },
+      "state": "preparing",
+      "target_digest": "6946ab4918766ac4e7dc63fa9b6b9ce00bb3f6ff88f55130785fa4bbd5d20659"
+    }
+  }
 }
