@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The underlying graph $G$ is finite, nonempty, simple and bipartite.",
+      "id": "finite-graph",
+      "lean_fragment": "∀ (vertexCount colorCount : ℕ), 0 < vertexCount → 0 < colorCount →\n    ∀ (neighbor : Fin colorCount → Fin vertexCount → Fin vertexCount)\n      (height : Fin vertexCount → ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It has $N\\ge 1$ edge colors, with exactly one edge of each color at every vertex.",
+      "id": "color-matchings",
+      "lean_fragment": "(∀ color, Function.Involutive (neighbor color)) →\n      (∀ color v, neighbor color v ≠ v) →\n      (∀ v, Function.Injective (fun color => neighbor color v)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The subgraph formed by any two distinct colors is a disjoint union of four-cycles.",
+      "id": "bicolor-squares",
+      "lean_fragment": "(∀ color other v, color ≠ other →\n        neighbor other (neighbor color v) = neighbor color (neighbor other v)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An integer height function $h$ satisfies $|h(v)-h(w)|=1$ for every edge $vw$. The graph may be disconnected.",
+      "id": "height-and-components",
+      "lean_fragment": "(∀ color v, height (neighbor color v) = height v + 1 ∨\n        height v = height (neighbor color v) + 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A signature assigns a sign in $\\{-1,1\\}$ to each undirected edge. It is totally odd if the product of the four edge signs on each bicolor cycle is $-1$. The two signatures vary independently subject to this condition.",
+      "id": "totally-odd-signatures",
+      "lean_fragment": "let totallyOdd (sign : Fin colorCount → Fin vertexCount → ℤ) : Prop :=\n        (∀ color v, sign color v = 1 ∨ sign color v = -1) ∧\n        (∀ color v, sign color (neighbor color v) = sign color v) ∧\n        (∀ color other v, color ≠ other →\n          sign color v * sign other (neighbor color v) *\n            sign color (neighbor other v) * sign other v = -1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a signature $\\sigma$, the signed adjacency matrix $A_\\sigma$ has entry $\\sigma(vw)$ at adjacent vertices and zero elsewhere. The signed Laplacian is $L_\\sigma=NI-A_\\sigma$.",
+      "id": "signed-laplacian",
+      "lean_fragment": "let laplacian (sign : Fin colorCount → Fin vertexCount → ℤ) :\n          Matrix (Fin vertexCount) (Fin vertexCount) ℤ :=\n        Matrix.of fun v w =>\n          if v = w then (colorCount : ℤ)\n          else -(Finset.univ.sum fun color : Fin colorCount =>\n            if neighbor color v = w then sign color v else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix a finite Adinkra's underlying edge-colored graph $G=(V,E)$. For any two totally odd signatures $\\mu,\\nu$ on $G$, do the signed Laplacians $L_\\mu$ and $L_\\nu$ have the same invariant factors over $\\mathbb Z$, with multiplicity?",
+      "id": "independent-comparison",
+      "lean_fragment": "∀ (firstSign secondSign : Fin colorCount → Fin vertexCount → ℤ),\n        totallyOdd firstSign → totallyOdd secondSign →\n        ∃ (rowChange columnChange : Matrix (Fin vertexCount) (Fin vertexCount) ℤ),\n          IsUnit rowChange.det ∧ IsUnit columnChange.det ∧\n            rowChange * laplacian firstSign * columnChange = laplacian secondSign",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The invariant factors are the full nonnegative diagonal entries of its Smith normal form over $\\mathbb Z$, including entries equal to one or zero.",
+      "id": "full-smith-diagonal",
+      "lean_fragment": "∃ (rowChange columnChange : Matrix (Fin vertexCount) (Fin vertexCount) ℤ),\n          IsUnit rowChange.det ∧ IsUnit columnChange.det ∧\n            rowChange * laplacian firstSign * columnChange = laplacian secondSign",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, in a common vertex order, are there square integer matrices $U,W$ indexed by $V$ with $\\det U,\\det W\\in\\{-1,1\\}$ and $U L_\\mu W=L_\\nu$?",
+      "id": "unimodular-witnesses",
+      "lean_fragment": "∃ (rowChange columnChange : Matrix (Fin vertexCount) (Fin vertexCount) ℤ),\n          IsUnit rowChange.det ∧ IsUnit columnChange.det ∧\n            rowChange * laplacian firstSign * columnChange = laplacian secondSign",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0af21280eb4393af9ef6ddf2a9ba48a256652aa0",
+  "reading": {
+    "en": {
+      "contribution": "The formulation expresses equality of all Smith factors, including units and zeros, as integer row and column equivalence witnessed by two matrices with unit determinants. It keeps the full graph and signing hypotheses of the original conjecture.",
+      "credit": "Kevin Iga, Caroline Klivans, Jordan Kostiuk, and Chi Ho Yuen posed Conjecture One in Eigenvalues and Critical Groups of Adinkras. Their Corollaries Forty-Four and Forty-Seven prove invariance under vertex switching and color-preserving automorphisms, respectively. The paper attributes the connected signing classification to Doran, Iga, and Landweber.",
+      "motivation": "The coloring and vertex set of an Adinkra can stay fixed while its edge signs vary. The conjecture asks whether the signed Laplacian retains exactly the same integer Smith factors under every such change among totally odd signatures.",
+      "statement": "Fix a finite Adinkra's underlying edge-colored graph $G=(V,E)$. For any two totally odd signatures $\\mu,\\nu$ on $G$, do the signed Laplacians $L_\\mu$ and $L_\\nu$ have the same invariant factors over $\\mathbb Z$, with multiplicity?\n\nEquivalently, in a common vertex order, are there square integer matrices $U,W$ indexed by $V$ with $\\det U,\\det W\\in\\{-1,1\\}$ and $U L_\\mu W=L_\\nu$?",
+      "title": "Signature independence of Adinkra invariant factors"
+    },
+    "zh": {
+      "contribution": "题面把全部史密斯不变因子相同表述为整数行列等价，要求存在两个行列式为整数单位的矩阵。该表述保留单位因子、零因子以及原猜想的全部图和签名条件。",
+      "credit": "Kevin Iga、Caroline Klivans、Jordan Kostiuk 和 Chi Ho Yuen 在《Eigenvalues and Critical Groups of Adinkras》中提出猜想一。文中推论四十四和四十七分别证明顶点切换和保色自同构下的不变性，并将连通图的全奇签名分类归于 Doran、Iga 和 Landweber。",
+      "motivation": "一个 Adinkra 可以在顶点和边着色保持固定时改变边符号。原猜想问，在所有满足全奇条件的签名之间作这种改变时，有符号拉普拉斯矩阵的整数史密斯不变因子是否完全相同。",
+      "statement": "固定一个有限 Adinkra 的底层边着色图 $G=(V,E)$。对 $G$ 上任意两个全奇签名 $\\mu,\\nu$，它们的有符号拉普拉斯矩阵 $L_\\mu$ 与 $L_\\nu$ 在 $\\mathbb Z$ 上的不变因子是否完全相同，包括重数？\n\n等价地，采用同一顶点顺序，是否存在两个以 $V$ 为指标的整数方阵 $U,W$，满足 $\\det U,\\det W\\in\\{-1,1\\}$ 且 $U L_\\mu W=L_\\nu$？",
+      "title": "Adinkra 不变因子的签名独立性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-210815-0C50-AdinkraInvariantFactorsAreIndependentOfSignature",
+  "review_scope": {
+    "boundary_cases": "The source excludes empty graphs and zero colors and admits disconnected graphs. With one color, the bicolor and square-sign conditions are vacuous and the graph is a union of edges. The full Smith diagonal then includes zeros, as in the first row of Section Five.",
+    "correspondence": {
+      "conclusion": "The two integer signed Laplacians have the same complete Smith diagonal with multiplicities. The frozen target asserts that integer row and column matrices with unit determinant transform the first Laplacian into the second.",
+      "correspondence": "Numbering vertices and colors realizes the graph as commuting fixed-point-free involutions whose values at each vertex are distinct across colors. Sign labels agree at the ends of each edge and their products on squares are negative one. The diagonal and off-diagonal entries and the unimodular equivalence agree with the source.",
+      "definitions": "Definition One supplies edge signs on a simple undirected graph. Definition Three supplies the colored matchings, bicolor squares, totally odd sign condition and height. Section Two defines the signed adjacency and Laplacian, and Section Five gives the full Smith factor convention.",
+      "hypotheses": "The graph is finite, nonempty and bipartite, with a positive number of colors and one edge of each color incident to every vertex. Every bicolor subgraph is a union of disjoint squares. Each compared signing is independently totally odd on the same graph.",
+      "reviewer": "site-review-cWBKKAm_YI6B46gAOHH-AnsNHPQerK34v6VRMEVcdAY",
+      "scope": "Conjecture One ranges over all Adinkras of Definition Three, including disconnected graphs and signings in separate orbits. Section Nine separately poses the rank and polynomial Smith form questions.",
+      "source_statement": "Section Eight, Conjecture One of the first arXiv version, on printed page thirty, asks whether the invariant factors of an Adinkra are independent of the signature. The preceding paragraph identifies the matrix as the signed Laplacian and fixes the underlying graph."
+    },
+    "dependencies": "The equivalence of the two conclusions uses existence and uniqueness of the nonnegative Smith diagonal over the integers, with full dimension, and the criterion that an integer square matrix is unimodular exactly when its determinant is an integer unit. The Lean definition imports Mathlib.",
+    "domains": "The cardinalities are positive natural numbers. The types of vertices and colors are finite index sets. Heights, edge signs and all matrix entries are integers. Both Laplacians and both change matrices use the same vertex set for rows and columns.",
+    "nonvacuity": "A single edge of one color with vertex heights zero and one admits both edge signs. In the connected setting Theorem Forty-Eight describes graphs with two orbits of totally odd signatures, so the universal comparison also reaches genuinely different orbits.",
+    "preparer": "site-publication-0af21280eb4393af9ef6ddf2a9ba48a256652aa0",
+    "reviewer": "site-review-cWBKKAm_YI6B46gAOHH-AnsNHPQerK34v6VRMEVcdAY",
+    "source_sha256": "e72f1278cf7d71cdf8c73dd5a58b74f96cdaf585b6f3983d2064db3f7d7b5d64",
+    "target_digest": "6946ab4918766ac4e7dc63fa9b6b9ce00bb3f6ff88f55130785fa4bbd5d20659"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kevin Iga",
+      "Caroline Klivans",
+      "Jordan Kostiuk",
+      "Chi Ho Yuen"
+    ],
+    "locator": "Section Eight, Independence of Signatures, Conjecture One, printed page thirty",
+    "path": "README.md",
+    "prior_credit": "Kevin Iga, Caroline Klivans, Jordan Kostiuk, and Chi Ho Yuen posed the conjecture in their paper Eigenvalues and Critical Groups of Adinkras. Corollaries Forty-Four and Forty-Seven of the same paper establish invariance under vertex switching and color-preserving automorphisms.",
+    "revision": "0af21280eb4393af9ef6ddf2a9ba48a256652aa0",
+    "sha256": "e72f1278cf7d71cdf8c73dd5a58b74f96cdaf585b6f3983d2064db3f7d7b5d64"
+  },
+  "source_digest": "e72f1278cf7d71cdf8c73dd5a58b74f96cdaf585b6f3983d2064db3f7d7b5d64",
+  "sources": {
+    "README.md": {
+      "sha256": "e72f1278cf7d71cdf8c73dd5a58b74f96cdaf585b6f3983d2064db3f7d7b5d64"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (vertexCount colorCount : ℕ), 0 < vertexCount → 0 < colorCount →\n    ∀ (neighbor : Fin colorCount → Fin vertexCount → Fin vertexCount)\n      (height : Fin vertexCount → ℤ),\n      (∀ color, Function.Involutive (neighbor color)) →\n      (∀ color v, neighbor color v ≠ v) →\n      (∀ v, Function.Injective (fun color => neighbor color v)) →\n      (∀ color other v, color ≠ other →\n        neighbor other (neighbor color v) = neighbor color (neighbor other v)) →\n      (∀ color v, height (neighbor color v) = height v + 1 ∨\n        height v = height (neighbor color v) + 1) →\n      let totallyOdd (sign : Fin colorCount → Fin vertexCount → ℤ) : Prop :=\n        (∀ color v, sign color v = 1 ∨ sign color v = -1) ∧\n        (∀ color v, sign color (neighbor color v) = sign color v) ∧\n        (∀ color other v, color ≠ other →\n          sign color v * sign other (neighbor color v) *\n            sign color (neighbor other v) * sign other v = -1)\n      let laplacian (sign : Fin colorCount → Fin vertexCount → ℤ) :\n          Matrix (Fin vertexCount) (Fin vertexCount) ℤ :=\n        Matrix.of fun v w =>\n          if v = w then (colorCount : ℤ)\n          else -(Finset.univ.sum fun color : Fin colorCount =>\n            if neighbor color v = w then sign color v else 0)\n      ∀ (firstSign secondSign : Fin colorCount → Fin vertexCount → ℤ),\n        totallyOdd firstSign → totallyOdd secondSign →\n        ∃ (rowChange columnChange : Matrix (Fin vertexCount) (Fin vertexCount) ℤ),\n          IsUnit rowChange.det ∧ IsUnit columnChange.det ∧\n            rowChange * laplacian firstSign * columnChange = laplacian secondSign\n",
+    "state": "preparing",
+    "target_digest": "6946ab4918766ac4e7dc63fa9b6b9ce00bb3f6ff88f55130785fa4bbd5d20659"
+  },
+  "target_id": "proposition"
+}

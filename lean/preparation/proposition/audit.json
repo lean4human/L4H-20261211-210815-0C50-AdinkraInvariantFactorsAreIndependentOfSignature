@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero vertices and zero colors are excluded. Disconnected graphs satisfy the domain when their components meet the same local conditions.",
+      "clause": "finite-graph",
+      "conclusion": "Every allowed common graph enters the comparison with its vertex indexing fixed for both matrices.",
+      "definitions": "An arbitrary finite vertex set and an arbitrary finite color set can be enumerated by the corresponding finite index types.",
+      "dependencies": "Finite enumeration changes only the labels. Reindexing both matrices by permutation matrices preserves their integer Smith factors.",
+      "hypotheses": "The positivity hypotheses preserve the paper’s nonempty convention. The later neighbor and height conditions enforce simplicity and bipartiteness.",
+      "nonvacuity": "Two vertices joined by one colored edge with heights zero and one give an instance of the graph domain.",
+      "quantifiers": "The outer universal quantifiers range over every positive vertex count, positive color count, neighbor family and integer height function.",
+      "scope_and_credit": "Definition One and Definition Three of Iga, Klivans, Kostiuk, and Yuen supply this graph domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One color still specifies a perfect matching at every vertex. An isolated vertex cannot satisfy the positive-color hypothesis.",
+      "clause": "color-matchings",
+      "conclusion": "Each vertex has degree equal to the color count, which gives the diagonal term of both signed Laplacians.",
+      "definitions": "A fixed-point-free involution specifies an undirected perfect matching. Injectivity of the color-to-neighbor map makes each edge uniquely colored.",
+      "dependencies": "These reconstructive conditions use only the set of vertices, the set of colors and equality of their indices.",
+      "hypotheses": "Involutivity gives the same edge from its other endpoint. The fixed-point exclusion removes loops, and color injectivity rules out parallel edges.",
+      "nonvacuity": "The single-edge graph realizes these matching conditions. The cube of Section Three realizes them with several colors.",
+      "quantifiers": "The involution and fixed-point conditions hold for every color and every vertex. The injection compares all colors at a fixed vertex.",
+      "scope_and_credit": "The distinct colored matchings encode the first incidence condition of the authors’ Definition Three, with simplicity from Definition One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If only one color is present, there is no distinct pair to which the condition applies, as in the original definition.",
+      "clause": "bicolor-squares",
+      "conclusion": "Each connected component of the two-color subgraph is exactly a four-cycle. Conversely, alternating around each four-cycle gives the commutation equality.",
+      "definitions": "Applying the two color involutions in opposite orders gives the common vertex opposite the start in the square.",
+      "dependencies": "The argument uses the involutions and the distinct-neighbor law from the colored-matching clause.",
+      "hypotheses": "No fixed points and distinct color-neighbors make the start, both first neighbors and the opposite vertex distinct. The commuting involutions close the square.",
+      "nonvacuity": "Two coordinate-flips of the cube commute and generate its square faces, giving a concrete instance of the condition.",
+      "quantifiers": "The commutation law ranges over each vertex and both orders of every pair of distinct colors.",
+      "scope_and_credit": "The authors’ Definition Three supplies the bicolor condition. The commutation law is its finite-index encoding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two height values can be assigned componentwise, so the condition applies to disjoint unions of admissible components.",
+      "clause": "height-and-components",
+      "conclusion": "The height stipulates the permitted graph domain. Neither the signs nor the signed Laplacian depend on the chosen height.",
+      "definitions": "The two Lean alternatives express unit absolute difference between the heights of the two endpoints.",
+      "dependencies": "The equivalence uses integer parity and a bipartition. No orientation enters the matrix definitions.",
+      "hypotheses": "Parity of the heights gives a bipartition. Conversely, assigning heights zero and one to the parts of a bipartite graph gives a valid height.",
+      "nonvacuity": "Heights zero and one work on an edge and also on a disjoint union of two edges with the same color.",
+      "quantifiers": "One integer height function is fixed before the two signatures are chosen. The edge condition is imposed at every color and vertex.",
+      "scope_and_credit": "Definition Three and its following paragraph give the height convention. Theorem Four expressly includes disjoint unions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A square may have one or three negative edges. With a single color there are no squares to test, so both edge signs are allowed.",
+      "clause": "totally-odd-signatures",
+      "conclusion": "A product equal to negative one is equivalent to having an odd number of negative edges on a bicolor square.",
+      "definitions": "The four factors are the signs of the first edge, the second edge, the opposite first-color edge and the second-color edge at the start.",
+      "dependencies": "Commutation identifies the fourth visited vertex as required for the product, and edge symmetry handles orientation of the two return edges.",
+      "hypotheses": "Equality of the signs at paired vertices makes the signs undirected. The factors are all positive or negative one.",
+      "nonvacuity": "On the one-color edge either sign gives a totally odd signing. The paper also exhibits totally odd signings of a cube.",
+      "quantifiers": "For each signature the value and symmetry conditions range over all colors and vertices. The product condition ranges over all distinct color pairs and vertices.",
+      "scope_and_credit": "Definition One gives the sign map. Definition Three names the totally odd condition used in Conjecture One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonedges give zero off the diagonal, including across distinct components. The Laplacian may be singular for one color.",
+      "clause": "signed-laplacian",
+      "conclusion": "The Lean matrix puts the integer color count on the diagonal and negates the signed adjacency entries off the diagonal.",
+      "definitions": "The off-diagonal adjacency entry is the potential edge sign, taken as zero in its absence. Lean sums these contributions across the colors.",
+      "dependencies": "Edge symmetry gives matrix symmetry. The incident color matchings give the degree used in the signed Laplacian.",
+      "hypotheses": "Color injectivity makes at most one summand nonzero, and absence of loops makes the adjacency diagonal zero.",
+      "nonvacuity": "For a positive one-color edge this gives diagonal entries one and off-diagonal entries negative one, matching the source formula.",
+      "quantifiers": "The matrix is defined for each fixed signature and every ordered pair of vertices in the common finite ordering.",
+      "scope_and_credit": "Section Two point One defines both signed matrices, and Equation Eleven specializes the Laplacian to regular Adinkras.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same-sign case admits identity matrices. Distinct graphs, graph-isomorphism comparisons and a change of the number of colors are outside the fixed-graph question.",
+      "clause": "independent-comparison",
+      "conclusion": "The matrices for the first and second signature have equal normalized Smith diagonals exactly when the displayed integer equivalence holds.",
+      "definitions": "Both Laplacians are instances of the same integer matrix construction applied to the first and second signs on the fixed neighbor family.",
+      "dependencies": "Conjecture One and its preceding paragraph identify this comparison. The Smith normal form criterion translates its conclusion.",
+      "hypotheses": "Each signature separately satisfies the totally odd condition. There is no hypothesis linking them by switching or automorphisms.",
+      "nonvacuity": "The paper classifies two orbits of totally odd signatures on connected graphs with the all-one codeword, so distinct-orbit comparisons are included.",
+      "quantifiers": "For every admissible graph, the two signatures are quantified separately over all sign arrays. The change matrices are existentially quantified for that pair.",
+      "scope_and_credit": "The independent conjecture is due to Iga, Klivans, Kostiuk, and Yuen, in Section Eight, printed page thirty.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source’s first one-color table entry is the pair one and zero, so the zero entry is part of the comparison.",
+      "clause": "full-smith-diagonal",
+      "conclusion": "The row and column equivalence preserves every normalized diagonal entry, including zeros, unit entries and all multiplicities.",
+      "definitions": "The integer Smith diagonal is normalized to have nonnegative entries in divisibility order, with repeated entries included.",
+      "dependencies": "Existence and uniqueness of Smith normal form over the integers give the full normalized diagonal as the invariant of this equivalence.",
+      "hypotheses": "A square integer matrix admits Smith normal form even when singular. Both Laplacians are square with the same dimensions.",
+      "nonvacuity": "The one-color edge yields a singular case with both a unit and a zero factor, directly exercising the stated convention.",
+      "quantifiers": "The equality compares an entire sequence with one entry per vertex in the same matrix dimension.",
+      "scope_and_credit": "Section Five point One gives the factor count, the multiplicity notation and the one-color example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The determinant constraints apply to the changes of basis and hence cover singular Laplacians as well.",
+      "clause": "unimodular-witnesses",
+      "conclusion": "If both matrices have the same Smith diagonal, composing the two changes gives witnesses from the first Laplacian to the second. Conversely, witnesses preserve that diagonal.",
+      "definitions": "In the integers, a unit determinant is positive one or negative one. That property makes a square change matrix invertible over the integers.",
+      "dependencies": "A common Smith diagonal gives the composition using the inverse row change and inverse column change of the second Laplacian.",
+      "hypotheses": "The left and right matrices are independently unimodular. The multiplication uses the first Laplacian between them.",
+      "nonvacuity": "Identity changes witness equal signatures. The source’s vertex switches give concrete examples of invertible changes for pairs of signatures.",
+      "quantifiers": "For each chosen pair of totally odd signatures there exist two square integer change matrices on the common vertex index set.",
+      "scope_and_credit": "The row and column formulation is equivalent to the authors’ invariant-factor statement, with the original conjecture stated in Section Eight.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "20701207c408775c96c296229a9df75661434a9b6ac14ea3453b0cb9f453d65b",
+  "repository": "lean4human/L4H-20261211-210815-0C50-AdinkraInvariantFactorsAreIndependentOfSignature",
+  "reviewer_operation": "site-review-cWBKKAm_YI6B46gAOHH-AnsNHPQerK34v6VRMEVcdAY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original claim is Conjecture One in Section Eight on printed page thirty. Its preceding paragraph specifies the invariant factors of the signed Laplacian and a fixed graph with varying totally odd signatures. Definition One, Definition Three and Section Two point One supply the graph and matrix hypotheses, and Section Five point One supplies the full Smith-factor convention. The frozen statement and its assumptions cover the domain, both signing quantifiers and the entire conclusion. Integer Smith equivalence accounts for both directions of the restatement. The finite graph need not be connected, and the one-color case is included with its zero factors. Section Eight supplies partial cases and signing-orbit results while the conjecture keeps the universal comparison.",
+  "source_digest": "e72f1278cf7d71cdf8c73dd5a58b74f96cdaf585b6f3983d2064db3f7d7b5d64",
+  "target_id": "proposition"
+}
